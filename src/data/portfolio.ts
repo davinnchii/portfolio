@@ -33,8 +33,8 @@ export const projects: Project[] = [
     description: 'A full-stack e-commerce application for an online phone and accessories store. Built with React and TypeScript on the frontend, featuring a clean and intuitive user interface using MaterialUI and custom Sass styling. The backend is powered by Node.js with Express, handling product management, user authentication, and order processing. Includes features like product filtering, search functionality, shopping cart, and secure checkout process. The application provides a seamless shopping experience with responsive design across all devices.',
     tech: ['React', 'Sass', 'MaterialUI', 'Node.js', 'TypeScript'],
     image: '/apple-store.png', // Add your project images to /public folder
-    link: '#', // Add your demo link
-    github: '#', // Add your GitHub Frontend link
+    link: 'https://davinnchii.github.io/pt_product_catalog_fe/',
+    github: 'https://github.com/davinnchii/pt_product_catalog_fe',
   },
   {
     id: 5,
