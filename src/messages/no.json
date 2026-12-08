@@ -199,6 +199,7 @@
     "sending": "Sender...",
     "success": "Takk! Meldingen din har blitt sendt.",
     "error": "Noe gikk galt. Vennligst prøv igjen.",
+    "rateLimited": "For mange meldinger på kort tid. Prøv igjen om noen minutter.",
     "validation": {
       "nameRequired": "Navn er påkrevd",
       "nameMinLength": "Navn må være minst 2 tegn",

@@ -171,6 +171,7 @@
     "sending": "Sending...",
     "success": "Thank you! Your message has been sent.",
     "error": "Something went wrong. Please try again.",
+    "rateLimited": "Too many messages in a short time. Please try again in a few minutes.",
     "validation": {
       "nameRequired": "Name is required",
       "nameMinLength": "Name must be at least 2 characters",

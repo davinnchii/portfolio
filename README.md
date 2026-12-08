@@ -20,6 +20,16 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Contact form setup
+
+The contact form sends messages through [Web3Forms](https://web3forms.com), which is free (no backend, no credit card).
+
+1. Go to https://web3forms.com, enter the email address that should receive messages, and copy the access key it emails you.
+2. Locally: copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`.
+3. On Vercel: Project → Settings → Environment Variables → add `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` for Production and Preview, then redeploy (the value is baked in at build time).
+
+The key is meant to be public; Web3Forms's free plan only accepts submissions from the browser, which is how the form sends them. A hidden `botcheck` honeypot filters basic spam.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
