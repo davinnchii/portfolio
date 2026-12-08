@@ -102,6 +102,15 @@
     "github": "GitHub →",
     "items": [
       {
+        "id": 7,
+        "title": "The Dogfather - Hundepass og trening i Skien",
+        "description": "Nettside for The Dogfather, en bedrift for hundelufting, dagpass og hundetrening i Skien. Kunder kan booke time på nett via Calendly API, betale med Vipps og ta kontakt gjennom et kontaktskjema med Resend. Bygget med Next.js og TypeScript, med animasjoner i Framer Motion og GSAP og SEO tilpasset lokalt søk.",
+        "tech": ["Next.js", "React", "TypeScript", "TailwindCSS", "Framer Motion", "GSAP", "Vercel"],
+        "image": "/thedogfather.webp",
+        "link": "https://thedogfather.no/",
+        "github": "https://github.com/davinnchii/thedogfather"
+      },
+      {
         "id": 1,
         "title": "Mushiii - Soppkaffe E-handel",
         "description": "En fullt funksjonell Shopify-butikk for Mushiii, et premium soppdrevet kaffemerke. Utviklet tilpasset tema, produktsider, abonnementsfunksjonalitet og integrerte betalingssystemer. Funksjoner inkluderer månedlige abonnementsalternativer, produktvarianter og et moderne, responsivt design som viser merkevarets unike identitet.",
@@ -118,15 +127,6 @@
         "link": "https://sleepsharm.com.ua/"
       },
       {
-        "id": 3,
-        "title": "Metaversus Landing",
-        "description": "En moderne, interaktiv landingsside for Metaversus bygget med Next.js, TailwindCSS og Framer Motion. Prosjektet har jevne animasjoner, responsivt design og engasjerende brukeropplevelser. Implementert tilpassede animasjoner ved bruk av Framer Motion for sidetransisjoner og rulle-triggede effekter. Designet legger vekt på en futuristisk estetikk med nøye utformede UI-komponenter og sømløs navigasjon. Optimalisert for ytelse med Next.js server-side rendering og bildeoptimalisering.",
-        "tech": ["Next.js", "TailwindCSS", "Framer Motion", "TypeScript"],
-        "image": "/metaversus.png",
-        "link": "#",
-        "github": "#"
-      },
-      {
         "id": 4,
         "title": "APPLE gadgets Butikk",
         "description": "En full-stack e-handelsapplikasjon for en nettbasert telefon og tilbehør butikk. Bygget med React og TypeScript på frontend, med et rent og intuitivt brukergrensesnitt ved bruk av MaterialUI og tilpasset Sass-styling. Backend er drevet av Node.js med Express, som håndterer produktstyring, brukerautentisering og ordrebehandling. Inkluderer funksjoner som produktfiltrering, søkefunksjonalitet, handlekurv og sikker kasseprosess. Applikasjonen gir en sømløs shoppingopplevelse med responsivt design på tvers av alle enheter.",
@@ -136,15 +136,6 @@
         "github": "https://github.com/davinnchii/pt_product_catalog_fe"
       },
       {
-        "id": 5,
-        "title": "Sjekkliste-applikasjon med React",
-        "description": "En omfattende oppgavestyringsapplikasjon bygget med React og TypeScript. Har et rent, minimalistisk grensesnitt for å opprette, organisere og spore oppgaver. Appen integrerer med en RESTful API for vedvarende datalagring, slik at brukere kan legge til, redigere, slette og merke oppgaver som fullført. Inkluderer lokal tilstandshåndtering for sanntidsoppdateringer og jevne brukerinteraksjoner. Applikasjonen demonstrerer moderne React-mønstre inkludert hooks, komponentkomposisjon og TypeScript for typesikkerhet. Designet med fokus på brukervennlighet og ytelse.",
-        "tech": ["React", "TypeScript"],
-        "image": "/checklist.png",
-        "link": "#",
-        "github": "#"
-      },
-      {
         "id": 6,
         "title": "Reisebyrå administrasjonssystem",
         "description": "En full-stack nettapplikasjon for administrasjon av reiseoperasjoner mellom reiseoperatører og reisebyråer. Bygget som et universitetsprosjekt i programvareutvikling med React, TypeScript og Node.js. Har rollebasert tilgangskontroll, reiseadministrasjon, bestillingsforespørselsystem og abonnementsfunksjonalitet. Inkluderer moderne brukergrensesnitt med mørk modus-støtte, internasjonalisering (engelsk/ukrainsk) og sanntidsdatahåndtering. Backend bruker Express.js med MongoDB, og implementerer JWT-autentisering og RESTful API-design.",
@@ -152,6 +143,13 @@
         "image": "/tour-agency.png",
         "link": "https://davinnchii.github.io/tour_agency/",
         "github": "https://github.com/davinnchii/tour_agency"
+      },
+      {
+        "id": 5,
+        "title": "Sjekkliste-applikasjon med React",
+        "description": "En omfattende oppgavestyringsapplikasjon bygget med React og TypeScript. Har et rent, minimalistisk grensesnitt for å opprette, organisere og spore oppgaver. Appen integrerer med en RESTful API for vedvarende datalagring, slik at brukere kan legge til, redigere, slette og merke oppgaver som fullført. Inkluderer lokal tilstandshåndtering for sanntidsoppdateringer og jevne brukerinteraksjoner. Applikasjonen demonstrerer moderne React-mønstre inkludert hooks, komponentkomposisjon og TypeScript for typesikkerhet. Designet med fokus på brukervennlighet og ytelse.",
+        "tech": ["React", "TypeScript"],
+        "image": "/checklist.png"
       }
     ]
   },
@@ -214,4 +212,3 @@
     "backToHome": "Tilbake til hjemmesiden"
   }
 }
-

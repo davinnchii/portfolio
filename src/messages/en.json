@@ -102,6 +102,15 @@
     "github": "GitHub →",
     "items": [
       {
+        "id": 7,
+        "title": "The Dogfather - Dog Care & Training in Skien",
+        "description": "Website for The Dogfather, a dog walking, daycare and training business in Skien, Norway. Clients can book online through the Calendly API, pay with Vipps and get in touch through a contact form backed by Resend. Built with Next.js and TypeScript, with Framer Motion and GSAP animations and SEO set up for local search.",
+        "tech": ["Next.js", "React", "TypeScript", "TailwindCSS", "Framer Motion", "GSAP", "Vercel"],
+        "image": "/thedogfather.webp",
+        "link": "https://thedogfather.no/",
+        "github": "https://github.com/davinnchii/thedogfather"
+      },
+      {
         "id": 1,
         "title": "Mushiii - Mushroom Coffee E-commerce",
         "description": "A fully functional Shopify store for Mushiii, a premium mushroom-powered coffee brand. Developed custom theme, product pages, subscription functionality, and integrated payment systems. Features include monthly subscription options, product variants, and a modern, responsive design that showcases the brand's unique identity.",
@@ -118,15 +127,6 @@
         "link": "https://sleepsharm.com.ua/"
       },
       {
-        "id": 3,
-        "title": "Metaversus Landing",
-        "description": "A modern, interactive landing page for Metaversus built with Next.js, TailwindCSS, and Framer Motion. The project features smooth animations, responsive design, and engaging user interactions. Implemented custom animations using Framer Motion for page transitions and scroll-triggered effects. The design emphasizes a futuristic aesthetic with carefully crafted UI components and seamless navigation. Optimized for performance with Next.js server-side rendering and image optimization.",
-        "tech": ["Next.js", "TailwindCSS", "Framer Motion", "TypeScript"],
-        "image": "/metaversus.png",
-        "link": "#",
-        "github": "#"
-      },
-      {
         "id": 4,
         "title": "APPLE gadgets Store",
         "description": "A full-stack e-commerce application for an online phone and accessories store. Built with React and TypeScript on the frontend, featuring a clean and intuitive user interface using MaterialUI and custom Sass styling. The backend is powered by Node.js with Express, handling product management, user authentication, and order processing. Includes features like product filtering, search functionality, shopping cart, and secure checkout process. The application provides a seamless shopping experience with responsive design across all devices.",
@@ -136,15 +136,6 @@
         "github": "https://github.com/davinnchii/pt_product_catalog_fe"
       },
       {
-        "id": 5,
-        "title": "Checklist Application with React",
-        "description": "A comprehensive task management application built with React and TypeScript. Features a clean, minimalist interface for creating, organizing, and tracking tasks. The app integrates with a RESTful API for persistent data storage, allowing users to add, edit, delete, and mark tasks as complete. Includes local state management for real-time updates and smooth user interactions. The application demonstrates modern React patterns including hooks, component composition, and TypeScript for type safety. Designed with a focus on usability and performance.",
-        "tech": ["React", "TypeScript"],
-        "image": "/checklist.png",
-        "link": "#",
-        "github": "#"
-      },
-      {
         "id": 6,
         "title": "Tour Agency Management System",
         "description": "A full-stack web application for managing tour operations between tour operators and travel agents. Built as a university Software Engineering project with React, TypeScript, and Node.js. Features role-based access control, tour management, booking request system, and subscription functionality. Includes modern UI with dark mode support, internationalization (English/Ukrainian), and real-time data management. The backend uses Express.js with MongoDB, implementing JWT authentication and RESTful API design.",
@@ -152,6 +143,13 @@
         "image": "/tour-agency.png",
         "link": "https://davinnchii.github.io/tour_agency/",
         "github": "https://github.com/davinnchii/tour_agency"
+      },
+      {
+        "id": 5,
+        "title": "Checklist Application with React",
+        "description": "A comprehensive task management application built with React and TypeScript. Features a clean, minimalist interface for creating, organizing, and tracking tasks. The app integrates with a RESTful API for persistent data storage, allowing users to add, edit, delete, and mark tasks as complete. Includes local state management for real-time updates and smooth user interactions. The application demonstrates modern React patterns including hooks, component composition, and TypeScript for type safety. Designed with a focus on usability and performance.",
+        "tech": ["React", "TypeScript"],
+        "image": "/checklist.png"
       }
     ]
   },
@@ -192,4 +190,3 @@
     "backToHome": "Back to Home Page"
   }
 }
-

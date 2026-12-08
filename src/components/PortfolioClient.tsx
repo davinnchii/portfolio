@@ -55,9 +55,11 @@ export default function PortfolioClient({ projects, education, testimonials }: P
     // Detect if we're on mobile Safari
     const isMobileSafari = /iPhone|iPad|iPod/.test(navigator.userAgent) && !(window as any).MSStream;
     
-    // More lenient threshold for mobile Safari
-    const threshold = isMobileSafari ? 0.1 : 0.3;
-    const rootMargin = isMobileSafari ? '0px 0px -50px 0px' : '0px 0px -200px 0px';
+    // Reveal a section as soon as its top edge is a little way into the viewport.
+    // A ratio threshold (e.g. 0.3) never fires for sections much taller than the screen,
+    // such as the stacked project cards on mobile, which then stayed invisible.
+    const threshold = 0;
+    const rootMargin = isMobileSafari ? '0px 0px -50px 0px' : '0px 0px -15% 0px';
 
     // Track sections that have been animated by IntersectionObserver
     const animatedSections = new Set<HTMLElement>();
@@ -432,7 +434,6 @@ export default function PortfolioClient({ projects, education, testimonials }: P
               sectionsRef.current[2] = el;
             }}
             projects={projects}
-            scrollToContact={() => scrollToSection(hasTestimonials ? 'testimonials' : 'contact')}
           />
 
           {hasTestimonials && (
