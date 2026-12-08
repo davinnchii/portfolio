@@ -6,6 +6,7 @@ import { FaUser, FaEnvelope, FaPaperPlane, FaSpinner } from 'react-icons/fa';
 import Toast, { type ToastType } from './Toast';
 import FormInput from './FormInput';
 import FormTextarea from './FormTextarea';
+import { sendContactMessage, ContactError } from '@/lib/contact';
 
 export default function ContactForm() {
   const t = useTranslations('contact');
@@ -22,6 +23,8 @@ export default function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [toast, setToast] = useState<{ message: string; type: ToastType } | null>(null);
   const [focusedField, setFocusedField] = useState<string | null>(null);
+  // Honeypot: hidden from people, bots tend to fill it in.
+  const [botcheck, setBotcheck] = useState(false);
 
   const tValidation = (key: string) => t(`validation.${key}`);
 
@@ -130,15 +133,23 @@ export default function ContactForm() {
 
     setIsSubmitting(true);
 
-    // Simulate form submission (replace with actual API call)
     try {
-      // TODO: Replace with actual API endpoint
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+      await sendContactMessage({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        message: formData.message.trim(),
+        botcheck,
+      });
       setToast({ message: t('success'), type: 'success' });
       setFormData({ name: '', email: '', message: '' });
       setErrors({});
     } catch (error) {
-      setToast({ message: t('error'), type: 'error' });
+      console.error('Contact form submission failed:', error);
+      const key =
+        error instanceof ContactError && error.reason === 'rateLimited'
+          ? 'rateLimited'
+          : 'error';
+      setToast({ message: t(key), type: 'error' });
     } finally {
       setIsSubmitting(false);
     }
@@ -146,7 +157,18 @@ export default function ContactForm() {
 
   return (
     <>
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+        <input
+          type="checkbox"
+          name="botcheck"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
+          checked={botcheck}
+          onChange={(e) => setBotcheck(e.target.checked)}
+        />
+
         <FormInput
           id="name"
           name="name"
@@ -165,7 +187,7 @@ export default function ContactForm() {
         <FormInput
           id="email"
           name="email"
-          type="text"
+          type="email"
           value={formData.email}
           onChange={handleChange}
           onFocus={() => setFocusedField('email')}
