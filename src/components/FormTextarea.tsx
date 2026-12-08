@@ -30,13 +30,11 @@ export default function FormTextarea({
   return (
     <div className="relative group">
       <div className="absolute inset-0 bg-accent-medium rounded-xl blur opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-      <div className="relative pt-6">
+      <div className="relative">
         <label
           htmlFor={id}
-          className={`absolute left-0 pointer-events-none ${
-            isActive
-              ? '-top-1 body-sm text-accent-primary font-medium opacity-0 translate-y-2 animate-[fadeInUp_0.3s_ease-out_0.1s_forwards]'
-              : 'sr-only'
+          className={`block mb-2 body-sm font-medium transition-colors duration-200 ${
+            isActive ? 'text-accent-hover' : 'text-text-secondary'
           }`}
         >
           {label}
@@ -50,16 +48,18 @@ export default function FormTextarea({
             onFocus={onFocus}
             onBlur={onBlur}
             rows={rows}
-            className={`w-full px-4 py-3 sm:py-4 bg-accent-light border-2 rounded-xl text-text-primary focus:outline-none focus:bg-accent-light transition-all duration-300 resize-none shadow-sm hover:shadow-md focus:placeholder:opacity-0 body-text ${
+            className={`w-full px-4 py-3 sm:py-4 bg-bg-card/80 border-2 rounded-xl text-text-primary placeholder:text-text-muted focus:outline-none transition-all duration-300 resize-none shadow-sm hover:shadow-md body-text ${
               error
                 ? 'border-red-500 focus:border-red-500'
-                : 'border-border-accent focus:border-accent-primary'
+                : 'border-border-secondary focus:border-accent-primary'
             }`}
             placeholder={placeholder}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? `${id}-error` : undefined}
           />
         </div>
         {error && (
-          <p className="mt-2 body-sm text-red-500 animate-[fadeInUp_0.3s_ease-out]">
+          <p id={`${id}-error`} role="alert" className="mt-2 body-sm text-red-600 dark:text-red-400 animate-[fadeInUp_0.3s_ease-out]">
             {error}
           </p>
         )}

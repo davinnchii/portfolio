@@ -97,19 +97,6 @@ export default function ContactForm() {
     }));
   };
 
-  const hasErrors = () => {
-    return Object.values(errors).some((error) => error !== undefined);
-  };
-
-  const isFormValid = () => {
-    return (
-      formData.name.trim().length >= 2 &&
-      formData.email.trim() &&
-      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim()) &&
-      formData.message.trim().length >= 10
-    );
-  };
-
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     
@@ -157,7 +144,7 @@ export default function ContactForm() {
 
   return (
     <>
-      <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+      <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5" noValidate>
         <input
           type="checkbox"
           name="botcheck"
@@ -210,17 +197,17 @@ export default function ContactForm() {
           label={t('message')}
           isActive={focusedField === 'message' || !!formData.message}
           error={errors.message}
-          rows={5}
+          rows={4}
         />
 
         {/* Submit Button */}
         <button
           type="submit"
-          disabled={isSubmitting || hasErrors() || !isFormValid()}
+          disabled={isSubmitting}
           className="relative w-full group overflow-hidden disabled:opacity-60 disabled:cursor-not-allowed disabled:grayscale"
         >
           <div className="absolute inset-0 bg-gradient-to-r from-accent-primary via-accent-secondary to-accent-hover opacity-0 group-hover:opacity-100 transition-opacity duration-300 disabled:group-hover:opacity-0"></div>
-          <div className="relative flex items-center justify-center gap-3 px-6 sm:px-8 py-3 sm:py-4 bg-accent-primary text-text-inverse font-semibold rounded-xl transition-all duration-300 shadow-lg hover:bg-accent-hover hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] disabled:hover:bg-accent-primary disabled:hover:shadow-lg disabled:hover:scale-100 disabled:active:scale-100 body-text">
+          <div className="relative flex items-center justify-center gap-3 px-6 sm:px-8 py-3 sm:py-4 bg-accent-hover dark:bg-accent-active text-white font-semibold rounded-xl transition-all duration-300 shadow-lg hover:bg-accent-active hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] disabled:hover:bg-accent-primary disabled:hover:shadow-lg disabled:hover:scale-100 disabled:active:scale-100 body-text">
             {isSubmitting ? (
               <>
                 <FaSpinner className="w-4 h-4 sm:w-5 sm:h-5 animate-spin" />

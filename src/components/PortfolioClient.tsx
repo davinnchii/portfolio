@@ -14,6 +14,8 @@ import type { Project } from '@/components/Projects';
 import type { Testimonial } from '@/components/Testimonials';
 import { SidebarNav } from './SidebarNav';
 import LanguageSwitcher from './LanguageSwitcher';
+import SocialLinks from './SocialLinks';
+import { FaBars, FaTimes } from 'react-icons/fa';
 
 interface PortfolioClientProps {
   projects: Project[];
@@ -37,17 +39,21 @@ const scrollToSection = (sectionId: string) => {
 
 export default function PortfolioClient({ projects, education, testimonials }: PortfolioClientProps) {
   const t = useTranslations('nav');
-  const tFooter = useTranslations('footer');
   const tContact = useTranslations('contact');
   const locale = useLocale();
   const [isVisible, setIsVisible] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const [typingPhase, setTypingPhase] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
   const heroRef = useRef<HTMLElement | null>(null);
   const sectionsRef = useRef<(HTMLElement | null)[]>([]);
   const projectsRef = useRef<ProjectsRef>(null);
 
   const hasTestimonials = locale === 'no' && testimonials && testimonials.length > 0;
+  const navSections = hasTestimonials
+    ? (['about', 'education', 'projects', 'testimonials', 'contact'] as const)
+    : (['about', 'education', 'projects', 'contact'] as const);
+  const contactNumber = hasTestimonials ? '05.' : '04.';
 
   useEffect(() => {
     setIsVisible(true);
@@ -361,45 +367,52 @@ export default function PortfolioClient({ projects, education, testimonials }: P
       </div>
 
       {/* Mobile Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-bg-nav backdrop-blur-xl border-b border-border-accent md:hidden shadow-sm">
+      <nav
+        aria-label={t('menu')}
+        className="fixed top-0 left-0 right-0 z-50 bg-bg-nav backdrop-blur-xl border-b border-border-accent md:hidden shadow-sm"
+      >
         <Container>
-          <div className="flex items-center justify-between py-4">
-            <div className="h5 font-semibold bg-gradient-to-r from-text-primary to-text-secondary bg-clip-text text-transparent">
-              {t('portfolio')}
-            </div>
-            <div className="flex items-center gap-3">
-              <button
-                onClick={() => scrollToSection('about')}
-                className={`body-sm font-medium px-3 py-1.5 rounded-lg transition-all duration-300 ${activeSection === 'about'
-                    ? 'text-accent-primary bg-accent-light'
-                    : 'text-text-tertiary hover:text-text-primary hover:bg-accent-light'
-                  }`}
-              >
-                {t('about')}
-              </button>
-              <button
-                onClick={() => scrollToSection('projects')}
-                className={`body-sm font-medium px-3 py-1.5 rounded-lg transition-all duration-300 ${activeSection === 'projects'
-                    ? 'text-accent-primary bg-accent-light'
-                    : 'text-text-tertiary hover:text-text-primary hover:bg-accent-light'
-                  }`}
-              >
-                {t('projects')}
-              </button>
-              {hasTestimonials && (
-                <button
-                  onClick={() => scrollToSection('testimonials')}
-                  className={`body-sm font-medium px-3 py-1.5 rounded-lg transition-all duration-300 ${activeSection === 'testimonials'
-                      ? 'text-accent-primary bg-accent-light'
-                      : 'text-text-tertiary hover:text-text-primary hover:bg-accent-light'
-                    }`}
-                >
-                  {t('testimonials')}
-                </button>
-              )}
+          <div className="flex items-center justify-between py-3">
+            <button
+              type="button"
+              onClick={() => { setMenuOpen(false); scrollToSection('hero'); }}
+              className="h5 font-semibold text-text-primary"
+            >
+              Ivan Zayko
+            </button>
+            <div className="flex items-center gap-2">
               <LanguageSwitcher />
+              <button
+                type="button"
+                onClick={() => setMenuOpen((open) => !open)}
+                aria-expanded={menuOpen}
+                aria-controls="mobile-menu"
+                aria-label={menuOpen ? t('closeMenu') : t('menu')}
+                className="flex items-center justify-center w-11 h-11 rounded-lg text-text-primary hover:bg-accent-light transition-colors"
+              >
+                {menuOpen ? <FaTimes className="w-5 h-5" aria-hidden="true" /> : <FaBars className="w-5 h-5" aria-hidden="true" />}
+              </button>
             </div>
           </div>
+          {menuOpen && (
+            <ul id="mobile-menu" className="list-none pb-3 grid gap-1">
+              {navSections.map((id) => (
+                <li key={id}>
+                  <button
+                    type="button"
+                    onClick={() => { setMenuOpen(false); scrollToSection(id); }}
+                    aria-current={activeSection === id ? 'true' : undefined}
+                    className={`w-full text-left body-text font-medium px-3 py-2.5 rounded-lg transition-colors duration-200 ${activeSection === id
+                        ? 'text-accent-hover bg-accent-light'
+                        : 'text-text-secondary hover:text-text-primary hover:bg-accent-light'
+                      }`}
+                  >
+                    {t(id)}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
         </Container>
       </nav>
 
@@ -453,15 +466,23 @@ export default function PortfolioClient({ projects, education, testimonials }: P
         ref={(el) => {
           sectionsRef.current[hasTestimonials ? 4 : 3] = el;
         }}
-        className="min-h-screen flex flex-col justify-center md:ml-24 pt-12 sm:pt-16 snap-start opacity-0 translate-y-8 transition-all duration-700"
+        className="min-h-screen flex flex-col justify-center md:ml-24 pt-20 pb-6 md:pt-8 snap-start opacity-0 translate-y-8 transition-all duration-700"
       >
         <Container>
-          <div className="max-w-2xl mx-auto mb-6 sm:mb-8">
-            <h3 className="h4 text-text-primary mb-4 sm:mb-6 text-center">
-              {tContact('title')}
-            </h3>
+          <div className="max-w-2xl mx-auto mb-6 sm:mb-8 w-full">
+            <h2 className="h2 mb-2 sm:mb-3 text-center text-text-primary">
+              <span className="section-number">{contactNumber}</span>{tContact('heading')}
+            </h2>
+            <p className="body-text text-text-secondary text-center mb-5 sm:mb-6">
+              <span className="font-semibold text-text-primary">{tContact('title')}.</span>{' '}
+              {tContact('subtitle')}
+            </p>
             <ContactForm />
+            <SocialLinks className="justify-center mt-4" />
           </div>
+          <p className="text-center text-sm text-text-tertiary mt-4">
+            © {new Date().getFullYear()} {tContact('rights')}
+          </p>
         </Container>
       </footer>
     </div>

@@ -1,59 +1,45 @@
 'use client';
 
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useRouter, usePathname } from '@/i18n/routing';
-import { useState } from 'react';
+
+const languages = [
+  { code: 'en', label: 'EN', name: 'English' },
+  { code: 'no', label: 'NO', name: 'Norsk' },
+] as const;
 
 export default function LanguageSwitcher() {
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
-  const [isOpen, setIsOpen] = useState(false);
-
-  const languages = [
-    { code: 'en', label: 'EN' },
-    { code: 'no', label: 'NO' },
-  ];
-
-  const switchLocale = (newLocale: string) => {
-    router.replace(pathname, { locale: newLocale });
-    setIsOpen(false);
-  };
+  const t = useTranslations('language');
 
   return (
-    <div className="relative">
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="px-3 py-1.5 body-sm font-medium text-text-secondary hover:text-text-primary bg-accent-light border border-border-accent rounded-md hover:border-accent-primary transition-colors duration-200"
-        aria-label="Switch language"
-      >
-        {languages.find(lang => lang.code === locale)?.label || 'EN'}
-      </button>
-      
-      {isOpen && (
-        <>
-          <div 
-            className="fixed inset-0 z-10 cursor-pointer" 
-            onClick={() => setIsOpen(false)}
-          />
-          <div className="absolute right-0 mt-2 w-20 bg-bg-card border border-border-primary rounded-md shadow-lg z-20">
-            {languages.map((lang) => (
-              <button
-                key={lang.code}
-                onClick={() => switchLocale(lang.code)}
-                className={`w-full text-left px-3 py-2 body-sm transition-colors duration-200 ${
-                  locale === lang.code
-                    ? 'bg-accent-light text-accent-primary font-medium'
-                    : 'text-text-secondary hover:bg-accent-light'
-                } ${lang.code === 'en' ? 'rounded-t-md' : 'rounded-b-md'}`}
-              >
-                {lang.label}
-              </button>
-            ))}
-          </div>
-        </>
-      )}
+    <div
+      role="group"
+      aria-label={t('label')}
+      className="inline-flex p-0.5 rounded-lg bg-bg-card/80 border border-border-secondary shadow-sm"
+    >
+      {languages.map((lang) => {
+        const isCurrent = locale === lang.code;
+        return (
+          <button
+            key={lang.code}
+            type="button"
+            lang={lang.code}
+            aria-label={lang.name}
+            aria-pressed={isCurrent}
+            onClick={() => !isCurrent && router.replace(pathname, { locale: lang.code })}
+            className={`px-2.5 py-1 rounded-md text-sm font-semibold transition-colors duration-200 ${
+              isCurrent
+                ? 'bg-accent-hover dark:bg-accent-active text-white'
+                : 'text-text-tertiary hover:text-text-primary hover:bg-accent-light'
+            }`}
+          >
+            {lang.label}
+          </button>
+        );
+      })}
     </div>
   );
 }
-

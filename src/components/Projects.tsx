@@ -254,7 +254,7 @@ const Projects = forwardRef<ProjectsRef, ProjectsProps>(({ sectionRef, projects 
       <div className="max-w-6xl xl:max-w-7xl mx-auto w-full px-4">
         <div className="mb-8 [@media(min-width:1024px)_and_(max-height:800px)]:mb-5 text-center">
           <h2 className="h2 mb-3 sm:mb-4 text-text-primary">
-            <span className="text-text-muted font-mono body-sm">03.</span> {t('title')}
+            <span className="section-number">03.</span>{t('title')}
           </h2>
           <p className="body-text text-text-tertiary">{t('subtitle')}</p>
         </div>
@@ -276,7 +276,7 @@ const Projects = forwardRef<ProjectsRef, ProjectsProps>(({ sectionRef, projects 
           >
             {projects.map((project) => (
               <SwiperSlide key={project.id}>
-                <article className="h-full bg-accent-light border border-border-accent rounded-xl p-5 sm:p-6 shadow-lg md:flex md:gap-6">
+                <article className="h-full bg-bg-card/80 border border-border-secondary rounded-xl p-5 sm:p-6 shadow-lg md:flex md:gap-6">
                   <div className="relative w-full md:w-1/2 md:self-start aspect-[16/10] mb-5 md:mb-0 flex-shrink-0 rounded-lg overflow-hidden border border-border-accent">
                     <ProjectImage project={project} sizes="(max-width: 768px) 100vw, 50vw" />
                   </div>

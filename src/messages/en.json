@@ -2,15 +2,16 @@
   "hero": {
     "greeting": "Hi, my name is",
     "name": "Ivan Zayko.",
-    "tagline": "I build things for the web.",
-    "description": "Passionate about building modern, elegant web apps with React, TypeScript, and TailwindCSS.",
-    "cta": "Check out my work"
+    "tagline": "I build fast, friendly websites for real businesses.",
+    "description": "Frontend developer in Telemark, Norway, working with React, Next.js and TypeScript. Most recently I built the booking site for a dog care business in Skien.",
+    "cta": "See my projects",
+    "ctaSecondary": "Contact me"
   },
   "about": {
     "title": "About Me",
     "intro": "Hello! I'm a",
     "role": "frontend developer",
-    "location": "based in Norway, Telemark, specializing in building exceptional digital experiences using JavaScript and modern frameworks. I'm easily adaptable, a quick learner, and thrive in fast-paced environments.",
+    "location": "based in Telemark, Norway, specializing in building exceptional digital experiences using JavaScript and modern frameworks. I'm easily adaptable, a quick learner, and thrive in fast-paced environments.",
     "skills": "I have a proven ability to create new projects from scratch using modern technologies, such as",
     "techStack": "React + TypeScript with TailwindCSS",
     "maintenance": ", as well as maintain and refactor existing software by integrating new technologies and architectural improvements.",
@@ -69,7 +70,7 @@
     "viewProject": "View submission project",
     "items": [
       {
-        "period": "2022 - 2026",
+        "period": "2022–2026",
         "institution": "Nizhyn Gogol State University",
         "degree": "Bachelor's Degree in Computer Science",
         "description": "Completed a Bachelor's degree in Computer Science with a focus on modern software development practices. The degree is recognised in Norway by HK-dir.",
@@ -85,7 +86,13 @@
         "description": "Completed an intensive full-time Full-Stack Development course covering HTML/CSS, JavaScript, React/Redux, Node.js, SQL, databases, algorithms, and web development. The program emphasized practical, hands-on experience with real-world projects and included career support with interview preparation and job placement assistance.",
         "type": "course",
         "status": "completed",
-        "skills": ["HTML/CSS", "JavaScript", "React/Redux", "Node.js", "SQL"]
+        "skills": [
+          "HTML/CSS",
+          "JavaScript",
+          "React/Redux",
+          "Node.js",
+          "SQL"
+        ]
       }
     ],
     "skillsLabel": "Topics covered",
@@ -105,7 +112,15 @@
         "id": 7,
         "title": "The Dogfather - Dog Care & Training in Skien",
         "description": "Website for The Dogfather, a dog walking, daycare and training business in Skien, Norway. Clients can book online through the Calendly API, pay with Vipps and get in touch through a contact form backed by Resend. Built with Next.js and TypeScript, with Framer Motion and GSAP animations and SEO set up for local search.",
-        "tech": ["Next.js", "React", "TypeScript", "TailwindCSS", "Framer Motion", "GSAP", "Vercel"],
+        "tech": [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "TailwindCSS",
+          "Framer Motion",
+          "GSAP",
+          "Vercel"
+        ],
         "image": "/thedogfather.webp",
         "link": "https://thedogfather.no/",
         "github": "https://github.com/davinnchii/thedogfather"
@@ -114,7 +129,13 @@
         "id": 1,
         "title": "Mushiii - Mushroom Coffee E-commerce",
         "description": "A fully functional Shopify store for Mushiii, a premium mushroom-powered coffee brand. Developed custom theme, product pages, subscription functionality, and integrated payment systems. Features include monthly subscription options, product variants, and a modern, responsive design that showcases the brand's unique identity.",
-        "tech": ["Shopify", "Liquid", "JavaScript", "CSS", "HTML"],
+        "tech": [
+          "Shopify",
+          "Liquid",
+          "JavaScript",
+          "CSS",
+          "HTML"
+        ],
         "image": "/mushiii.png",
         "link": "https://mushiii.com/"
       },
@@ -122,7 +143,13 @@
         "id": 2,
         "title": "SleepSharm - Bedding & Home Textiles Store",
         "description": "E-commerce Shopify store for SleepSharm, a Ukrainian bedding and home textiles retailer. Built custom product collections, filtering system, and multi-language support. Implemented responsive design with advanced product filtering, size selection, and seamless checkout experience for the Ukrainian market.",
-        "tech": ["Shopify", "Liquid", "JavaScript", "CSS", "HTML"],
+        "tech": [
+          "Shopify",
+          "Liquid",
+          "JavaScript",
+          "CSS",
+          "HTML"
+        ],
         "image": "/sleepsharm.png",
         "link": "https://sleepsharm.com.ua/"
       },
@@ -130,7 +157,13 @@
         "id": 4,
         "title": "APPLE gadgets Store",
         "description": "A full-stack e-commerce application for an online phone and accessories store. Built with React and TypeScript on the frontend, featuring a clean and intuitive user interface using MaterialUI and custom Sass styling. The backend is powered by Node.js with Express, handling product management, user authentication, and order processing. Includes features like product filtering, search functionality, shopping cart, and secure checkout process. The application provides a seamless shopping experience with responsive design across all devices.",
-        "tech": ["React", "Sass", "MaterialUI", "Node.js", "TypeScript"],
+        "tech": [
+          "React",
+          "Sass",
+          "MaterialUI",
+          "Node.js",
+          "TypeScript"
+        ],
         "image": "/apple-store.png",
         "link": "https://davinnchii.github.io/pt_product_catalog_fe/",
         "github": "https://github.com/davinnchii/pt_product_catalog_fe"
@@ -139,7 +172,14 @@
         "id": 6,
         "title": "Tour Agency Management System",
         "description": "A full-stack web application for managing tour operations between tour operators and travel agents. Built as a university Software Engineering project with React, TypeScript, and Node.js. Features role-based access control, tour management, booking request system, and subscription functionality. Includes modern UI with dark mode support, internationalization (English/Ukrainian), and real-time data management. The backend uses Express.js with MongoDB, implementing JWT authentication and RESTful API design.",
-        "tech": ["React", "TypeScript", "Node.js", "Express", "MongoDB", "TailwindCSS"],
+        "tech": [
+          "React",
+          "TypeScript",
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "TailwindCSS"
+        ],
         "image": "/tour-agency.png",
         "link": "https://davinnchii.github.io/tour_agency/",
         "github": "https://github.com/davinnchii/tour_agency"
@@ -148,23 +188,25 @@
         "id": 5,
         "title": "Checklist Application with React",
         "description": "A comprehensive task management application built with React and TypeScript. Features a clean, minimalist interface for creating, organizing, and tracking tasks. The app integrates with a RESTful API for persistent data storage, allowing users to add, edit, delete, and mark tasks as complete. Includes local state management for real-time updates and smooth user interactions. The application demonstrates modern React patterns including hooks, component composition, and TypeScript for type safety. Designed with a focus on usability and performance.",
-        "tech": ["React", "TypeScript"],
+        "tech": [
+          "React",
+          "TypeScript"
+        ],
         "image": "/checklist.png"
       }
     ]
   },
   "nav": {
     "about": "About",
-    "education": "Edu",
-    "projects": "Work",
+    "education": "Education",
+    "projects": "Projects",
     "contact": "Contact",
-    "portfolio": "Portfolio"
-  },
-  "footer": {
-    "designed": "Designed & Built by You"
+    "portfolio": "Portfolio",
+    "menu": "Menu",
+    "closeMenu": "Close menu"
   },
   "contact": {
-    "title": "Get In Touch",
+    "title": "Get in touch",
     "name": "Name",
     "namePlaceholder": "Your name",
     "email": "Email",
@@ -183,10 +225,26 @@
       "emailInvalid": "Please enter a valid email address",
       "messageRequired": "Message is required",
       "messageMinLength": "Message must be at least 10 characters"
-    }
+    },
+    "heading": "Contact",
+    "subtitle": "Have a project or a role in mind? Send me a message, or reach me directly.",
+    "rights": "Ivan Zayko"
   },
   "notFound": {
     "message": "The page you're looking for doesn't exist.",
     "backToHome": "Back to Home Page"
+  },
+  "links": {
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "email": "Email",
+    "cv": "CV (PDF)"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "meta": {
+    "title": "Ivan Zayko | Frontend Developer",
+    "description": "Frontend developer in Telemark, Norway, building fast websites with React, Next.js and TypeScript."
   }
 }

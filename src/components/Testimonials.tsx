@@ -38,8 +38,7 @@ export default function Testimonials({ sectionRef, testimonials }: TestimonialsP
     >
       <div className="max-w-5xl mx-auto w-full">
         <h2 className="h2 mb-4 sm:mb-6 text-center text-text-primary">
-          <span className="text-text-muted font-mono body-sm">04.</span>{' '}
-          {t('title')}
+          <span className="section-number">04.</span>{t('title')}
         </h2>
         <p className="body-lg text-text-tertiary text-center mb-8 sm:mb-12">
           {t('subtitle')}
