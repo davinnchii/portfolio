@@ -614,6 +614,11 @@ a, button {
   touch-action: pan-y;
 }
 
+/* Phone/tablet cards: every card as tall as the tallest one */
+.projects-swiper-cards .swiper-slide {
+  height: auto;
+}
+
 /* Hide scrollbar for mobile devices, especially iPhone */
 .scrollbar-hide {
   -ms-overflow-style: none;  /* IE and Edge */

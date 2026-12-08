@@ -4,7 +4,7 @@ import { useState, useRef, useImperativeHandle, forwardRef } from 'react';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { A11y } from 'swiper/modules';
+import { A11y, Mousewheel } from 'swiper/modules';
 import { FaArrowLeft, FaArrowRight, FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
 import {
   SiShopify,
@@ -160,7 +160,28 @@ const navButtonClass =
 const Projects = forwardRef<ProjectsRef, ProjectsProps>(({ sectionRef, projects }, ref) => {
   const t = useTranslations('projects');
   const [activeIndex, setActiveIndex] = useState(0);
-  const swiperRef = useRef<SwiperType | null>(null);
+  // Separate carousels for desktop and for phones/tablets; only one is visible at a time
+  const desktopSwiperRef = useRef<SwiperType | null>(null);
+  const mobileSwiperRef = useRef<SwiperType | null>(null);
+
+  const visibleSwiper = () =>
+    typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches
+      ? desktopSwiperRef.current
+      : mobileSwiperRef.current;
+
+  const goTo = (index: number) => {
+    setActiveIndex(index);
+    desktopSwiperRef.current?.slideTo(index);
+    mobileSwiperRef.current?.slideTo(index);
+  };
+
+  const handleSlideChange = (swiper: SwiperType) => {
+    const index = swiper.realIndex;
+    setActiveIndex(index);
+    // Keep the hidden carousel in step so resizing doesn't jump to another project
+    const other = swiper === desktopSwiperRef.current ? mobileSwiperRef.current : desktopSwiperRef.current;
+    if (other && other.realIndex !== index) other.slideTo(index, 0);
+  };
 
   const total = projects.length;
   const active = projects[activeIndex] ?? projects[0];
@@ -169,21 +190,58 @@ const Projects = forwardRef<ProjectsRef, ProjectsProps>(({ sectionRef, projects 
     goToProject: (projectId: number) => {
       const projectIndex = projects.findIndex((p) => p.id === projectId);
       if (projectIndex === -1) return;
-      setActiveIndex(projectIndex);
-      if (swiperRef.current) {
-        swiperRef.current.slideTo(projectIndex);
-      } else {
-        // Mobile/tablet: no carousel, scroll the card into view instead
-        document.getElementById(`project-${projectId}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      goTo(projectIndex);
     },
-    getCurrentSlideIndex: () => swiperRef.current?.realIndex ?? activeIndex,
+    getCurrentSlideIndex: () => visibleSwiper()?.realIndex ?? activeIndex,
     getTotalSlides: () => total,
-    isAtEnd: () => !!swiperRef.current && swiperRef.current.isEnd,
-    isAtBeginning: () => !!swiperRef.current && swiperRef.current.isBeginning,
-    slideNext: () => swiperRef.current?.slideNext(),
-    slidePrev: () => swiperRef.current?.slidePrev(),
+    isAtEnd: () => !!visibleSwiper()?.isEnd,
+    isAtBeginning: () => !!visibleSwiper()?.isBeginning,
+    slideNext: () => visibleSwiper()?.slideNext(),
+    slidePrev: () => visibleSwiper()?.slidePrev(),
   }));
+
+  // Counter, dots and arrows, shared by both carousels
+  const renderControls = () => (
+    <div className="flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <span className="font-mono body-sm text-text-secondary tabular-nums">
+                  {pad(activeIndex + 1)} <span className="text-text-muted">/ {pad(total)}</span>
+                </span>
+                <div className="flex items-center gap-1.5" role="tablist" aria-label={t('title')}>
+                  {projects.map((project, index) => (
+                    <button
+                      key={project.id}
+                      role="tab"
+                      aria-selected={index === activeIndex}
+                      aria-label={project.title}
+                      onClick={() => goTo(index)}
+                      className={`h-2 rounded-full transition-all duration-300 ${
+                        index === activeIndex ? 'w-6 bg-accent-primary' : 'w-2 bg-text-muted/50 hover:bg-text-muted'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => visibleSwiper()?.slidePrev()}
+                  disabled={activeIndex === 0}
+                  className={navButtonClass}
+                  aria-label="Previous project"
+                >
+                  <FaArrowLeft aria-hidden="true" />
+                </button>
+                <button
+                  onClick={() => visibleSwiper()?.slideNext()}
+                  disabled={activeIndex === total - 1}
+                  className={navButtonClass}
+                  aria-label="Next project"
+                >
+                  <FaArrowRight aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+  );
 
   if (!active) return null;
 
@@ -201,30 +259,42 @@ const Projects = forwardRef<ProjectsRef, ProjectsProps>(({ sectionRef, projects 
           <p className="body-text text-text-tertiary">{t('subtitle')}</p>
         </div>
 
-        {/* Mobile & tablet: stacked cards */}
-        <div className="lg:hidden space-y-6">
-          {projects.map((project) => (
-            <article
-              key={project.id}
-              id={`project-${project.id}`}
-              className="scroll-mt-20 bg-accent-light border border-border-accent rounded-xl p-5 sm:p-6 shadow-lg md:flex md:gap-6"
-            >
-              <div className="relative w-full md:w-1/2 md:self-start aspect-[16/10] mb-5 md:mb-0 flex-shrink-0 rounded-lg overflow-hidden border border-border-accent">
-                <ProjectImage
-                  project={project}
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-              </div>
-              <div className="flex-1 flex flex-col gap-4 min-w-0">
-                <h3 className="h4 text-text-primary break-words leading-tight">{project.title}</h3>
-                <p className="body-sm text-text-tertiary leading-relaxed break-words">{project.description}</p>
-                <TechList tech={project.tech} />
-                <div className="mt-auto pt-1">
-                  <ProjectLinks project={project} />
-                </div>
-              </div>
-            </article>
-          ))}
+        {/* Mobile & tablet: swipeable cards */}
+        <div className="lg:hidden">
+          <Swiper
+            modules={[A11y]}
+            // On phones the next card peeks in from the right, hinting that the cards can be swiped
+            slidesPerView={1.08}
+            spaceBetween={12}
+            breakpoints={{ 768: { slidesPerView: 1, spaceBetween: 16 } }}
+            speed={400}
+            onSwiper={(swiper) => {
+              mobileSwiperRef.current = swiper;
+            }}
+            onSlideChange={handleSlideChange}
+            className="projects-swiper projects-swiper-cards"
+          >
+            {projects.map((project) => (
+              <SwiperSlide key={project.id}>
+                <article className="h-full bg-accent-light border border-border-accent rounded-xl p-5 sm:p-6 shadow-lg md:flex md:gap-6">
+                  <div className="relative w-full md:w-1/2 md:self-start aspect-[16/10] mb-5 md:mb-0 flex-shrink-0 rounded-lg overflow-hidden border border-border-accent">
+                    <ProjectImage project={project} sizes="(max-width: 768px) 100vw, 50vw" />
+                  </div>
+                  <div className="flex-1 flex flex-col gap-4 min-w-0">
+                    <h3 className="h4 text-text-primary break-words leading-tight">{project.title}</h3>
+                    <p className="body-sm text-text-tertiary leading-relaxed break-words">{project.description}</p>
+                    <TechList tech={project.tech} />
+                    <div className="mt-auto pt-1">
+                      <ProjectLinks project={project} />
+                    </div>
+                  </div>
+                </article>
+              </SwiperSlide>
+            ))}
+          </Swiper>
+          <div className="mt-5">
+            {renderControls()}
+          </div>
         </div>
 
         {/* Desktop: preview carousel with details beside it */}
@@ -232,15 +302,17 @@ const Projects = forwardRef<ProjectsRef, ProjectsProps>(({ sectionRef, projects 
           <div className="min-w-0">
             <div className="rounded-2xl overflow-hidden border border-border-accent shadow-2xl bg-accent-light">
               <Swiper
-                modules={[A11y]}
+                modules={[A11y, Mousewheel]}
                 slidesPerView={1}
                 spaceBetween={24}
                 speed={500}
                 grabCursor
+                // Two-finger horizontal trackpad swipes change project; vertical scrolling still moves the page
+                mousewheel={{ forceToAxis: true, thresholdDelta: 20 }}
                 onSwiper={(swiper) => {
-                  swiperRef.current = swiper;
+                  desktopSwiperRef.current = swiper;
                 }}
-                onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
+                onSlideChange={handleSlideChange}
                 className="projects-swiper"
               >
                 {projects.map((project) => (
@@ -249,52 +321,15 @@ const Projects = forwardRef<ProjectsRef, ProjectsProps>(({ sectionRef, projects 
                       <ProjectImage
                         project={project}
                         sizes="(max-width: 1280px) 60vw, 760px"
-                            />
+                      />
                     </div>
                   </SwiperSlide>
                 ))}
               </Swiper>
             </div>
 
-            {/* Carousel controls */}
-            <div className="mt-5 flex items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <span className="font-mono body-sm text-text-secondary tabular-nums">
-                  {pad(activeIndex + 1)} <span className="text-text-muted">/ {pad(total)}</span>
-                </span>
-                <div className="flex items-center gap-1.5" role="tablist" aria-label={t('title')}>
-                  {projects.map((project, index) => (
-                    <button
-                      key={project.id}
-                      role="tab"
-                      aria-selected={index === activeIndex}
-                      aria-label={project.title}
-                      onClick={() => swiperRef.current?.slideTo(index)}
-                      className={`h-2 rounded-full transition-all duration-300 ${
-                        index === activeIndex ? 'w-6 bg-accent-primary' : 'w-2 bg-text-muted/50 hover:bg-text-muted'
-                      }`}
-                    />
-                  ))}
-                </div>
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => swiperRef.current?.slidePrev()}
-                  disabled={activeIndex === 0}
-                  className={navButtonClass}
-                  aria-label="Previous project"
-                >
-                  <FaArrowLeft aria-hidden="true" />
-                </button>
-                <button
-                  onClick={() => swiperRef.current?.slideNext()}
-                  disabled={activeIndex === total - 1}
-                  className={navButtonClass}
-                  aria-label="Next project"
-                >
-                  <FaArrowRight aria-hidden="true" />
-                </button>
-              </div>
+            <div className="mt-5">
+              {renderControls()}
             </div>
           </div>
 
