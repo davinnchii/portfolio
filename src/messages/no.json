@@ -72,20 +72,11 @@
         "period": "2022 - 2026",
         "institution": "Nizhyn Gogol State University",
         "degree": "Bachelor i informatikk",
-        "description": "Pågående studier i informatikk med fokus på moderne programvareutviklingspraksis.",
+        "description": "Fullført bachelorgrad i informatikk med fokus på moderne programvareutviklingspraksis. Graden er godkjent i Norge av HK-dir.",
         "projectId": 6,
         "type": "degree",
-        "status": "inProgress",
+        "status": "completed",
         "location": "Nizjyn, Ukraina"
-      },
-      {
-        "period": "2022",
-        "institution": "Lublin University of Technology",
-        "degree": "Bachelor i ingeniørfag og dataanalyse",
-        "description": "Studerte ingeniørfag og dataanalyse, og tilegnet seg kunnskap om databehandling og analytiske metoder.",
-        "type": "degree",
-        "status": "incomplete",
-        "location": "Lublin, Polen"
       },
       {
         "period": "2021",
@@ -192,13 +183,6 @@
         "role": "Nærmeste leder",
         "company": "KIE (voksenopplæring) i Skien kommune",
         "feedback": "Ivan er flink til å lese og forstå tekniske problemer på en dyptgående måte. Han er svært effektiv og løsningsorientert med en bemerkelsesverdig evne til å identifisere kjerneproblemer raskt og utvikle praktiske løsninger."
-      },
-      {
-        "id": 3,
-        "name": "Alexis Peña Collao",
-        "role": "Coach",
-        "company": "IF Skiens Grane",
-        "feedback": "Ivan er en svært ambisiøs og disiplinert person som alltid legger inn en hard innsats. Han er konstant åpen for å lære og utvikle seg videre, og hans positive holdning til læring gjør ham til en verdifull ressurs."
       }
     ],
     "profileLink": "Åpne profilen til {name}"

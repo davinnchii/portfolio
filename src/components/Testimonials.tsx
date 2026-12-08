@@ -45,7 +45,11 @@ export default function Testimonials({ sectionRef, testimonials }: TestimonialsP
           {t('subtitle')}
         </p>
 
-        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <ul
+          className={`grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 ${
+            testimonials.length > 2 ? 'lg:grid-cols-3' : 'max-w-4xl mx-auto'
+          }`}
+        >
           {testimonials.map((testimonial) => (
             <li key={testimonial.id} className="h-full">
               <figure className="relative h-full flex flex-col bg-bg-card/60 backdrop-blur-sm border border-border-primary rounded-xl p-6 sm:p-7 transition-all duration-300 hover:border-accent-primary hover:shadow-lg overflow-hidden">

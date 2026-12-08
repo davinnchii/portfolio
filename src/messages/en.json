@@ -72,20 +72,11 @@
         "period": "2022 - 2026",
         "institution": "Nizhyn Gogol State University",
         "degree": "Bachelor's Degree in Computer Science",
-        "description": "Currently pursuing a degree in Computer Science with focus on modern software development practices.",
+        "description": "Completed a Bachelor's degree in Computer Science with a focus on modern software development practices. The degree is recognised in Norway by HK-dir.",
         "projectId": 6,
         "type": "degree",
-        "status": "inProgress",
+        "status": "completed",
         "location": "Nizhyn, Ukraine"
-      },
-      {
-        "period": "2022",
-        "institution": "Lublin University of Technology",
-        "degree": "Bachelor's Degree in Engineering and Data Analysis",
-        "description": "Studied Engineering and Data Analysis, gaining knowledge in data processing and analytical methods.",
-        "type": "degree",
-        "status": "incomplete",
-        "location": "Lublin, Poland"
       },
       {
         "period": "2021",
