@@ -40,7 +40,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
             {/* Connecting line */}
             <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-0.5 h-3/4 bg-gradient-to-b from-transparent via-border-primary to-transparent opacity-30" />
             
-            <nav className="relative flex flex-col gap-8">
+            <nav aria-label="Sections" className="relative flex flex-col gap-8">
                 {sections.map((section) => {
                     const isActive = activeSection === section.id;
                     
@@ -48,6 +48,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
                         <button
                             key={section.id}
                             onClick={() => scrollToSection(section.id)}
+                            aria-current={isActive ? 'true' : undefined}
                             className="group relative flex flex-col items-center transition-all duration-500 ease-out"
                         >
                             {/* Active indicator - animated dot */}
@@ -85,7 +86,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
                             </div>
                             
                             {/* Label */}
-                            <span className={`body-sm uppercase tracking-wider font-medium transition-all duration-500 ${
+                            <span className={`text-sm font-medium transition-all duration-500 ${
                                 isActive
                                     ? "text-text-primary"
                                     : "text-text-muted group-hover:text-text-tertiary"

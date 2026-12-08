@@ -42,8 +42,7 @@ export default function Education({ sectionRef, education, scrollToProject }: Ed
     >
       <div className="max-w-4xl mx-auto w-full">
         <h2 className="h2 mb-8 sm:mb-12 text-center text-text-primary">
-          <span className="text-text-muted font-mono body-sm">02.</span>{' '}
-          {t('title')}
+          <span className="section-number">02.</span>{t('title')}
         </h2>
 
         <ol className="relative">

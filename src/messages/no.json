@@ -2,15 +2,16 @@
   "hero": {
     "greeting": "Hei, mitt navn er",
     "name": "Ivan Zayko.",
-    "tagline": "Jeg bygger ting for nettet.",
-    "description": "Passionert for å bygge moderne, elegante nettapper med React, TypeScript og TailwindCSS.",
-    "cta": "Se på arbeidet mitt"
+    "tagline": "Fra idé til ferdig prosjekt, bygget med omtanke.",
+    "description": "Frontend-utvikler i Telemark med bachelor i informatikk og erfaring med ekte kunder. Jeg tar prosjekter fra første skisse til en rask og gjennomført side klar for ekte brukere.",
+    "cta": "Se prosjektene mine",
+    "ctaSecondary": "Kontakt meg"
   },
   "about": {
     "title": "Om meg",
     "intro": "Hei! Jeg er en",
     "role": "frontend-utvikler",
-    "location": "basert i Norge, Telemark, som spesialiserer seg på å bygge eksepsjonelle digitale opplevelser ved bruk av JavaScript og moderne rammeverk. Jeg er lett tilpasningsdyktig, rask til å lære, og trives i raskt tempo.",
+    "location": "basert i Telemark, Norge, som spesialiserer seg på å bygge eksepsjonelle digitale opplevelser ved bruk av JavaScript og moderne rammeverk. Jeg er lett tilpasningsdyktig, rask til å lære, og trives i raskt tempo.",
     "skills": "Jeg har en dokumentert evne til å lage nye prosjekter fra grunnen av ved bruk av moderne teknologier, som",
     "techStack": "React + TypeScript med TailwindCSS",
     "maintenance": ", samt vedlikeholde og refaktorere eksisterende programvare ved å integrere nye teknologier og arkitektoniske forbedringer.",
@@ -69,7 +70,7 @@
     "viewProject": "Se innleveringsprosjekt",
     "items": [
       {
-        "period": "2022 - 2026",
+        "period": "2022–2026",
         "institution": "Nizhyn Gogol State University",
         "degree": "Bachelor i informatikk",
         "description": "Fullført bachelorgrad i informatikk med fokus på moderne programvareutviklingspraksis. Graden er godkjent i Norge av HK-dir.",
@@ -85,7 +86,13 @@
         "description": "Fullførte et intensivt fulltid Full-Stack Development-kurs som dekket HTML/CSS, JavaScript, React/Redux, Node.js, SQL, databaser, algoritmer og webutvikling. Programmet la vekt på praktisk, hands-on erfaring med virkelige prosjekter og inkluderte karrierestøtte med intervjuforberedelse og jobbplassering.",
         "type": "course",
         "status": "completed",
-        "skills": ["HTML/CSS", "JavaScript", "React/Redux", "Node.js", "SQL"]
+        "skills": [
+          "HTML/CSS",
+          "JavaScript",
+          "React/Redux",
+          "Node.js",
+          "SQL"
+        ]
       }
     ],
     "skillsLabel": "Emner",
@@ -105,7 +112,15 @@
         "id": 7,
         "title": "The Dogfather - Hundepass og trening i Skien",
         "description": "Nettside for The Dogfather, en bedrift for hundelufting, dagpass og hundetrening i Skien. Kunder kan booke time på nett via Calendly API, betale med Vipps og ta kontakt gjennom et kontaktskjema med Resend. Bygget med Next.js og TypeScript, med animasjoner i Framer Motion og GSAP og SEO tilpasset lokalt søk.",
-        "tech": ["Next.js", "React", "TypeScript", "TailwindCSS", "Framer Motion", "GSAP", "Vercel"],
+        "tech": [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "TailwindCSS",
+          "Framer Motion",
+          "GSAP",
+          "Vercel"
+        ],
         "image": "/thedogfather.webp",
         "link": "https://thedogfather.no/",
         "github": "https://github.com/davinnchii/thedogfather"
@@ -114,7 +129,13 @@
         "id": 1,
         "title": "Mushiii - Soppkaffe E-handel",
         "description": "En fullt funksjonell Shopify-butikk for Mushiii, et premium soppdrevet kaffemerke. Utviklet tilpasset tema, produktsider, abonnementsfunksjonalitet og integrerte betalingssystemer. Funksjoner inkluderer månedlige abonnementsalternativer, produktvarianter og et moderne, responsivt design som viser merkevarets unike identitet.",
-        "tech": ["Shopify", "Liquid", "JavaScript", "CSS", "HTML"],
+        "tech": [
+          "Shopify",
+          "Liquid",
+          "JavaScript",
+          "CSS",
+          "HTML"
+        ],
         "image": "/mushiii.png",
         "link": "https://mushiii.com/"
       },
@@ -122,7 +143,13 @@
         "id": 2,
         "title": "SleepSharm - Sengetøy og hjemmetekstiler butikk",
         "description": "E-handel Shopify-butikk for SleepSharm, en ukrainsk sengetøy og hjemmetekstiler forhandler. Bygget tilpassede produktsamlinger, filtreringssystem og flerspråklig støtte. Implementert responsivt design med avansert produktfiltrering, størrelsesvalg og sømløs kasseopplevelse for det ukrainske markedet.",
-        "tech": ["Shopify", "Liquid", "JavaScript", "CSS", "HTML"],
+        "tech": [
+          "Shopify",
+          "Liquid",
+          "JavaScript",
+          "CSS",
+          "HTML"
+        ],
         "image": "/sleepsharm.png",
         "link": "https://sleepsharm.com.ua/"
       },
@@ -130,7 +157,13 @@
         "id": 4,
         "title": "APPLE gadgets Butikk",
         "description": "En full-stack e-handelsapplikasjon for en nettbasert telefon og tilbehør butikk. Bygget med React og TypeScript på frontend, med et rent og intuitivt brukergrensesnitt ved bruk av MaterialUI og tilpasset Sass-styling. Backend er drevet av Node.js med Express, som håndterer produktstyring, brukerautentisering og ordrebehandling. Inkluderer funksjoner som produktfiltrering, søkefunksjonalitet, handlekurv og sikker kasseprosess. Applikasjonen gir en sømløs shoppingopplevelse med responsivt design på tvers av alle enheter.",
-        "tech": ["React", "Sass", "MaterialUI", "Node.js", "TypeScript"],
+        "tech": [
+          "React",
+          "Sass",
+          "MaterialUI",
+          "Node.js",
+          "TypeScript"
+        ],
         "image": "/apple-store.png",
         "link": "https://davinnchii.github.io/pt_product_catalog_fe/",
         "github": "https://github.com/davinnchii/pt_product_catalog_fe"
@@ -139,7 +172,14 @@
         "id": 6,
         "title": "Reisebyrå administrasjonssystem",
         "description": "En full-stack nettapplikasjon for administrasjon av reiseoperasjoner mellom reiseoperatører og reisebyråer. Bygget som et universitetsprosjekt i programvareutvikling med React, TypeScript og Node.js. Har rollebasert tilgangskontroll, reiseadministrasjon, bestillingsforespørselsystem og abonnementsfunksjonalitet. Inkluderer moderne brukergrensesnitt med mørk modus-støtte, internasjonalisering (engelsk/ukrainsk) og sanntidsdatahåndtering. Backend bruker Express.js med MongoDB, og implementerer JWT-autentisering og RESTful API-design.",
-        "tech": ["React", "TypeScript", "Node.js", "Express", "MongoDB", "TailwindCSS"],
+        "tech": [
+          "React",
+          "TypeScript",
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "TailwindCSS"
+        ],
         "image": "/tour-agency.png",
         "link": "https://davinnchii.github.io/tour_agency/",
         "github": "https://github.com/davinnchii/tour_agency"
@@ -148,21 +188,23 @@
         "id": 5,
         "title": "Sjekkliste-applikasjon med React",
         "description": "En omfattende oppgavestyringsapplikasjon bygget med React og TypeScript. Har et rent, minimalistisk grensesnitt for å opprette, organisere og spore oppgaver. Appen integrerer med en RESTful API for vedvarende datalagring, slik at brukere kan legge til, redigere, slette og merke oppgaver som fullført. Inkluderer lokal tilstandshåndtering for sanntidsoppdateringer og jevne brukerinteraksjoner. Applikasjonen demonstrerer moderne React-mønstre inkludert hooks, komponentkomposisjon og TypeScript for typesikkerhet. Designet med fokus på brukervennlighet og ytelse.",
-        "tech": ["React", "TypeScript"],
+        "tech": [
+          "React",
+          "TypeScript"
+        ],
         "image": "/checklist.png"
       }
     ]
   },
   "nav": {
     "about": "Om",
-    "education": "Utd",
-    "projects": "Arb",
-    "testimonials": "Ref",
+    "education": "Utdanning",
+    "projects": "Prosjekter",
+    "testimonials": "Referanser",
     "contact": "Kontakt",
-    "portfolio": "Portefølje"
-  },
-  "footer": {
-    "designed": "Designet og bygget av deg"
+    "portfolio": "Portefølje",
+    "menu": "Meny",
+    "closeMenu": "Lukk meny"
   },
   "testimonials": {
     "title": "Referanser",
@@ -205,10 +247,26 @@
       "emailInvalid": "Vennligst skriv inn en gyldig e-postadresse",
       "messageRequired": "Melding er påkrevd",
       "messageMinLength": "Melding må være minst 10 tegn"
-    }
+    },
+    "heading": "Kontakt",
+    "subtitle": "Har du et prosjekt eller en stilling i tankene? Send meg en melding, eller ta direkte kontakt.",
+    "rights": "Ivan Zayko"
   },
   "notFound": {
     "message": "Siden du leter etter finnes ikke.",
     "backToHome": "Tilbake til hjemmesiden"
+  },
+  "links": {
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "email": "E-post",
+    "cv": "CV (PDF)"
+  },
+  "language": {
+    "label": "Språk"
+  },
+  "meta": {
+    "title": "Ivan Zayko | Frontend-utvikler",
+    "description": "Frontend-utvikler i Telemark som bygger raske nettsider med React, Next.js og TypeScript."
   }
 }

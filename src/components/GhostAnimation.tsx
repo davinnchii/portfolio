@@ -11,6 +11,16 @@ export default function GhostAnimation() {
   const animationFrameRef = useRef<number | undefined>(undefined);
   const [isDesktop, setIsDesktop] = useState(false);
   const [hasMouse, setHasMouse] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  // Respect the "reduce motion" system setting
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReducedMotion(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
 
   // Detect screen size
   useEffect(() => {
@@ -59,14 +69,15 @@ export default function GhostAnimation() {
       ghost.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px) scale(${scale})`;
     };
 
-    if (!isDesktop || !hasMouse || !ghost || !container) {
+    if (!isDesktop || !hasMouse || reducedMotion || !ghost || !container) {
       ghostPositionRef.current = { x: 0, y: 0, scale: 1 };
       applyTransform();
       return;
     }
 
     let inView = true;
-    const maxMovement = 100;
+    // Small range so the ghost stays in its own column and never drifts over the hero text
+    const maxMovement = 40;
     const easing = 0.1;
 
     const stop = () => {
@@ -145,18 +156,18 @@ export default function GhostAnimation() {
       visibilityObserver.disconnect();
       window.removeEventListener('mousemove', handleMouseMove);
     };
-  }, [isDesktop, hasMouse]);
+  }, [isDesktop, hasMouse, reducedMotion]);
 
   return (
     <>
       {/* Desktop: Right side with cursor-reactive animation */}
       <div
         ref={containerRef}
-        className="absolute inset-0 pointer-events-none overflow-hidden hidden lg:block"
+        className="absolute inset-y-0 right-0 w-[40%] pointer-events-none overflow-hidden hidden lg:block"
       >
         <div
           ref={isDesktop ? ghostRef : null}
-          className={`absolute top-1/4 -right-4 xl:right-16 xl:top-1/2 opacity-50 dark:opacity-70 ${hasMouse ? '' : 'animate-ghost-float'}`}
+          className={`absolute top-1/2 left-1/2 opacity-60 dark:opacity-70 ${hasMouse ? '' : 'animate-ghost-float'}`}
           style={{
             transform: 'translate(-50%, -50%)',
             filter: 'drop-shadow(0 0 20px rgba(99,102,241,0.3)) blur(1px)',
@@ -166,7 +177,7 @@ export default function GhostAnimation() {
           <div className="relative w-[200px] h-[233px] lg:w-[250px] lg:h-[292px] xl:w-[300px] xl:h-[350px]">
             <Image
               src="/ghost.png"
-              alt="Floating ghost"
+              alt=""
               fill
               className="object-contain drop-shadow-2xl select-none"
               priority
@@ -180,11 +191,11 @@ export default function GhostAnimation() {
           className="absolute rounded-full blur-3xl opacity-40 dark:opacity-60"
           style={{
             top: '50%',
-            right: '8%',
+            left: '50%',
             width: 'clamp(200px, 25vw, 300px)',
             height: 'clamp(200px, 25vw, 300px)',
             background: 'radial-gradient(circle, rgba(99,102,241,0.2), transparent 70%)',
-            transform: 'translateY(-50%)',
+            transform: 'translate(-50%, -50%)',
           }}
         />
       </div>
@@ -201,7 +212,7 @@ export default function GhostAnimation() {
           <div className="relative w-[120px] h-[140px] sm:w-[150px] sm:h-[175px]">
             <Image
               src="/ghost.png"
-              alt="Floating ghost"
+              alt=""
               fill
               className="object-contain drop-shadow-2xl select-none"
               priority
