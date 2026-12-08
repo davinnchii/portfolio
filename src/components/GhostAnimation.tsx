@@ -6,9 +6,8 @@ import Image from 'next/image';
 export default function GhostAnimation() {
   const ghostRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const ghostPositionRef = useRef({ x: 0, y: 0 });
-  const [ghostTransform, setGhostTransform] = useState({ x: 0, y: 0, scale: 1 });
+  const mouseRef = useRef({ x: 0, y: 0 });
+  const ghostPositionRef = useRef({ x: 0, y: 0, scale: 1 });
   const animationFrameRef = useRef<number | undefined>(undefined);
   const [isDesktop, setIsDesktop] = useState(false);
   const [hasMouse, setHasMouse] = useState(false);
@@ -47,72 +46,106 @@ export default function GhostAnimation() {
     }
   }, []);
 
-  // 🌫️ Track mouse position globally (desktop only, and only if mouse is present)
+  // 👻 Cursor-reactive ghost (desktop with a mouse only).
+  // Writes the transform straight to the DOM instead of re-rendering React every frame,
+  // runs only while the ghost is still catching up, and sleeps while the hero is off-screen.
   useEffect(() => {
-    if (!isDesktop || !hasMouse) return;
-    
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-    };
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, [isDesktop, hasMouse]);
+    const ghost = ghostRef.current;
+    const container = containerRef.current;
 
-  // 👻 Animate ghost movement + scale (desktop only, and only if mouse is present)
-  useEffect(() => {
-    if (!isDesktop || !hasMouse) {
-      // Reset transform for mobile/tablet or touch-only devices
-      setGhostTransform({ x: 0, y: 0, scale: 1 });
+    const applyTransform = () => {
+      if (!ghost) return;
+      const { x, y, scale } = ghostPositionRef.current;
+      ghost.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px) scale(${scale})`;
+    };
+
+    if (!isDesktop || !hasMouse || !ghost || !container) {
+      ghostPositionRef.current = { x: 0, y: 0, scale: 1 };
+      applyTransform();
       return;
     }
 
+    let inView = true;
+    const maxMovement = 100;
+    const easing = 0.1;
+
+    const stop = () => {
+      if (animationFrameRef.current !== undefined) {
+        cancelAnimationFrame(animationFrameRef.current);
+        animationFrameRef.current = undefined;
+      }
+    };
+
     const animate = () => {
-      if (ghostRef.current) {
-        const ghostRect = ghostRef.current.getBoundingClientRect();
-        const ghostCenterX = ghostRect.left + ghostRect.width / 2;
-        const ghostCenterY = ghostRect.top + ghostRect.height / 2;
+      animationFrameRef.current = undefined;
+      if (!inView) return;
 
-        const dx = mousePosition.x - ghostCenterX;
-        const dy = mousePosition.y - ghostCenterY;
-        const distance = Math.sqrt(dx * dx + dy * dy);
+      const rect = ghost.getBoundingClientRect();
+      const current = ghostPositionRef.current;
+      // Resting center of the ghost, without the offset we applied ourselves
+      const restX = rect.left + rect.width / 2 - current.x;
+      const restY = rect.top + rect.height / 2 - current.y;
 
-        const interactionRadius = window.screen.width;
-        const maxMovement = 100;
-        const easing = 0.1;
+      const { x: mx, y: my } = mouseRef.current;
+      const dx = mx - restX;
+      const dy = my - restY;
+      const distance = Math.sqrt(dx * dx + dy * dy);
+      const interactionRadius = window.screen.width;
 
-        let targetX = 0;
-        let targetY = 0;
-        let scale = 1;
-
-        if (distance < interactionRadius && mousePosition.x > 0 && mousePosition.y > 0) {
-          const intensity = 1 - distance / interactionRadius;
-          targetX = dx * intensity * 0.3;
-          targetY = dy * intensity * 0.3;
-          targetX = Math.max(-maxMovement, Math.min(maxMovement, targetX));
-          targetY = Math.max(-maxMovement, Math.min(maxMovement, targetY));
-          scale = 1 + intensity * 0.05;
-        }
-
-        ghostPositionRef.current = {
-          x: ghostPositionRef.current.x + (targetX - ghostPositionRef.current.x) * easing,
-          y: ghostPositionRef.current.y + (targetY - ghostPositionRef.current.y) * easing,
-        };
-
-        setGhostTransform({
-          x: ghostPositionRef.current.x,
-          y: ghostPositionRef.current.y,
-          scale,
-        });
+      let targetX = 0;
+      let targetY = 0;
+      let targetScale = 1;
+      if (distance < interactionRadius && mx > 0 && my > 0) {
+        const intensity = 1 - distance / interactionRadius;
+        targetX = Math.max(-maxMovement, Math.min(maxMovement, dx * intensity * 0.3));
+        targetY = Math.max(-maxMovement, Math.min(maxMovement, dy * intensity * 0.3));
+        targetScale = 1 + intensity * 0.05;
       }
 
-      animationFrameRef.current = requestAnimationFrame(animate);
+      const next = {
+        x: current.x + (targetX - current.x) * easing,
+        y: current.y + (targetY - current.y) * easing,
+        scale: current.scale + (targetScale - current.scale) * easing,
+      };
+      ghostPositionRef.current = next;
+      applyTransform();
+
+      const settled =
+        Math.abs(targetX - next.x) < 0.1 &&
+        Math.abs(targetY - next.y) < 0.1 &&
+        Math.abs(targetScale - next.scale) < 0.001;
+      if (!settled) {
+        animationFrameRef.current = requestAnimationFrame(animate);
+      }
     };
 
-    animationFrameRef.current = requestAnimationFrame(animate);
-    return () => {
-      if (animationFrameRef.current) cancelAnimationFrame(animationFrameRef.current);
+    const kick = () => {
+      if (inView && animationFrameRef.current === undefined) {
+        animationFrameRef.current = requestAnimationFrame(animate);
+      }
     };
-  }, [mousePosition, isDesktop, hasMouse]);
+
+    const handleMouseMove = (e: MouseEvent) => {
+      mouseRef.current = { x: e.clientX, y: e.clientY };
+      kick();
+    };
+
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      if (inView) kick();
+      else stop();
+    });
+    visibilityObserver.observe(container);
+
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    kick();
+
+    return () => {
+      stop();
+      visibilityObserver.disconnect();
+      window.removeEventListener('mousemove', handleMouseMove);
+    };
+  }, [isDesktop, hasMouse]);
 
   return (
     <>
@@ -125,9 +158,9 @@ export default function GhostAnimation() {
           ref={isDesktop ? ghostRef : null}
           className={`absolute top-1/4 -right-4 xl:right-16 xl:top-1/2 opacity-50 dark:opacity-70 ${hasMouse ? '' : 'animate-ghost-float'}`}
           style={{
-            transform: `translate(-50%, -50%) translate(${ghostTransform.x}px, ${ghostTransform.y}px) scale(${ghostTransform.scale})`,
+            transform: 'translate(-50%, -50%)',
             filter: 'drop-shadow(0 0 20px rgba(99,102,241,0.3)) blur(1px)',
-            transition: hasMouse ? 'transform 0.05s ease-out' : 'none',
+            willChange: 'transform',
           }}
         >
           <div className="relative w-[200px] h-[233px] lg:w-[250px] lg:h-[292px] xl:w-[300px] xl:h-[350px]">
@@ -162,6 +195,7 @@ export default function GhostAnimation() {
           className="absolute top-[calc(50vh+15rem)] md:top-[calc(50vh+13rem)] left-1/2 -translate-x-1/2 opacity-50 dark:opacity-70 animate-ghost-float"
           style={{
             filter: 'drop-shadow(0 0 20px rgba(99,102,241,0.3)) blur(1px)',
+            willChange: 'transform',
           }}
         >
           <div className="relative w-[120px] h-[140px] sm:w-[150px] sm:h-[175px]">

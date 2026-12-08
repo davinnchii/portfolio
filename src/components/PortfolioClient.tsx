@@ -21,6 +21,20 @@ interface PortfolioClientProps {
   testimonials?: Testimonial[];
 }
 
+// Native smooth scrolling. It respects CSS scroll-snap and scroll-padding,
+// and runs on the compositor instead of a per-frame JS loop.
+const scrollToTop = () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+const scrollToSection = (sectionId: string) => {
+  if (sectionId === 'hero') {
+    scrollToTop();
+    return;
+  }
+  document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+
 export default function PortfolioClient({ projects, education, testimonials }: PortfolioClientProps) {
   const t = useTranslations('nav');
   const tFooter = useTranslations('footer');
@@ -30,7 +44,6 @@ export default function PortfolioClient({ projects, education, testimonials }: P
   const [activeSection, setActiveSection] = useState('hero');
   const [typingPhase, setTypingPhase] = useState(0);
   const heroRef = useRef<HTMLElement | null>(null);
-  const heroObserverRef = useRef<IntersectionObserver | null>(null);
   const sectionsRef = useRef<(HTMLElement | null)[]>([]);
   const projectsRef = useRef<ProjectsRef>(null);
 
@@ -59,12 +72,6 @@ export default function PortfolioClient({ projects, education, testimonials }: P
             
             entry.target.classList.add('opacity-100', 'translate-y-0');
             entry.target.classList.remove('opacity-0', 'translate-y-8');
-
-            // Update active section for sidebar navigation
-            const id = entry.target.getAttribute('id');
-            if (id) {
-              setActiveSection(id);
-            }
           }
         });
       },
@@ -136,43 +143,32 @@ export default function PortfolioClient({ projects, education, testimonials }: P
     };
   }, []);
 
-  // Observe hero section once ref is set
+  // Active section tracking for the navigation.
+  // A section is active when it crosses the middle of the viewport. This works for
+  // sections of any height (a ratio threshold never fires for sections taller than the screen).
   useEffect(() => {
-    // Use setTimeout to ensure ref is set after render
-    const timeoutId = setTimeout(() => {
-      if (!heroRef.current) return;
+    const ids = hasTestimonials
+      ? ['hero', 'about', 'education', 'projects', 'testimonials', 'contact']
+      : ['hero', 'about', 'education', 'projects', 'contact'];
 
-      const isMobileSafari = /iPhone|iPad|iPod/.test(navigator.userAgent) && !(window as any).MSStream;
-      const threshold = isMobileSafari ? 0.1 : 0.3;
-      const rootMargin = isMobileSafari ? '0px 0px -50px 0px' : '0px 0px -200px 0px';
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-50% 0px -50% 0px', threshold: 0 }
+    );
 
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const id = entry.target.getAttribute('id');
-              if (id === 'hero') {
-                setActiveSection('hero');
-              }
-            }
-          });
-        },
-        { threshold, rootMargin }
-      );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
 
-      heroObserverRef.current = observer;
-      const heroElement = heroRef.current;
-      observer.observe(heroElement);
-    }, 0);
-
-    return () => {
-      clearTimeout(timeoutId);
-      if (heroObserverRef.current && heroRef.current) {
-        heroObserverRef.current.unobserve(heroRef.current);
-        heroObserverRef.current = null;
-      }
-    };
-  }, []);
+    return () => observer.disconnect();
+  }, [hasTestimonials]);
 
   // Fallback: Ensure sections become visible on mobile Safari (only as last resort)
   useEffect(() => {
@@ -265,28 +261,15 @@ export default function PortfolioClient({ projects, education, testimonials }: P
           const isLastSlide = currentSlideIndex === totalSlides - 1;
           const isFirstSlide = currentSlideIndex === 0;
 
-          if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+          // Step through the carousel first; at either end, fall through to section navigation
+          if ((e.key === 'ArrowDown' || e.key === 'PageDown') && !isLastSlide) {
             e.preventDefault();
             e.stopPropagation();
-
-            // Don't scroll to next section - just stay on the last slide
-            if (isLastSlide) {
-              // Stay on current slide, don't scroll
-              return;
-            }
-            // Otherwise, navigate to next slide in carousel
             projectsRef.current?.slideNext();
             return;
-          } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+          } else if ((e.key === 'ArrowUp' || e.key === 'PageUp') && !isFirstSlide) {
             e.preventDefault();
             e.stopPropagation();
-
-            // Don't scroll to previous section - just stay on the first slide
-            if (isFirstSlide) {
-              // Stay on current slide, don't scroll
-              return;
-            }
-            // Otherwise, navigate to previous slide in carousel
             projectsRef.current?.slidePrev();
             return;
           }
@@ -299,7 +282,7 @@ export default function PortfolioClient({ projects, education, testimonials }: P
         e.preventDefault();
         if (currentIndex < sectionIds.length - 1) {
           if (sectionIds[currentIndex + 1] === 'hero') {
-            fastScrollTo(0);
+            scrollToTop();
           } else {
             scrollToSection(sectionIds[currentIndex + 1]);
           }
@@ -308,17 +291,17 @@ export default function PortfolioClient({ projects, education, testimonials }: P
         e.preventDefault();
         if (currentIndex > 0) {
           if (sectionIds[currentIndex - 1] === 'hero') {
-            fastScrollTo(0);
+            scrollToTop();
           } else {
             scrollToSection(sectionIds[currentIndex - 1]);
           }
         } else {
           // Scroll to top/hero section
-          fastScrollTo(0);
+          scrollToTop();
         }
       } else if (e.key === 'Home') {
         e.preventDefault();
-        fastScrollTo(0);
+        scrollToTop();
       } else if (e.key === 'End') {
         e.preventDefault();
         scrollToSection('contact');
@@ -327,7 +310,7 @@ export default function PortfolioClient({ projects, education, testimonials }: P
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [activeSection]);
+  }, [activeSection, hasTestimonials]);
 
   // Scroll listener to detect when scrolling back to hero section (at the very top)
   useEffect(() => {
@@ -353,42 +336,6 @@ export default function PortfolioClient({ projects, education, testimonials }: P
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  // Fast smooth scroll helper
-  const fastScrollTo = (targetY: number) => {
-    const startY = window.scrollY;
-    const distance = targetY - startY;
-    const duration = Math.min(Math.abs(distance) * 0.5, 400); // Faster: max 400ms, scales with distance
-    let startTime: number | null = null;
-
-    const easeInOutCubic = (t: number): number => {
-      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    };
-
-    const animateScroll = (currentTime: number) => {
-      if (startTime === null) startTime = currentTime;
-      const timeElapsed = currentTime - startTime;
-      const progress = Math.min(timeElapsed / duration, 1);
-      const ease = easeInOutCubic(progress);
-      
-      window.scrollTo(0, startY + distance * ease);
-      
-      if (progress < 1) {
-        requestAnimationFrame(animateScroll);
-      }
-    };
-
-    requestAnimationFrame(animateScroll);
-  };
-
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      // Fast smooth scroll with custom timing
-      const targetY = sectionId === 'hero' ? 0 : element.getBoundingClientRect().top + window.scrollY - 96; // 96px = 6rem offset
-      fastScrollTo(targetY);
-    }
-  };
 
   const scrollToProject = (projectId: number) => {
     scrollToSection('projects');
@@ -454,7 +401,7 @@ export default function PortfolioClient({ projects, education, testimonials }: P
         </Container>
       </nav>
 
-      <main className="md:ml-24 pt-24 pb-20">
+      <main className="md:ml-24 pb-20">
         <Container>
           <Hero
             isVisible={isVisible}
