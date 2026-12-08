@@ -385,7 +385,7 @@ body::before {
     linear-gradient(135deg, var(--color-bg-primary) 0%, var(--color-bg-secondary) 30%, var(--color-bg-tertiary) 60%, var(--color-bg-quaternary) 100%);
   background-size: 100% 100%;
   z-index: -1;
-  animation: gradient-shift 20s ease infinite;
+  pointer-events: none;
 }
 
 body::after {
@@ -400,8 +400,11 @@ body::after {
     radial-gradient(circle at 30% 70%, rgba(139, 92, 246, 0.08) 0%, transparent 40%),
     radial-gradient(circle at 90% 50%, rgba(236, 72, 153, 0.05) 0%, transparent 40%);
   z-index: -1;
+  pointer-events: none;
   animation: gradient-pulse 15s ease-in-out infinite;
   opacity: 0.5;
+  /* Keep the pulsing glow on its own compositor layer so it never repaints */
+  will-change: transform, opacity;
 }
 
 /* Dark theme adjustments */
@@ -422,15 +425,6 @@ body::after {
   }
 }
 
-@keyframes gradient-shift {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
 @keyframes gradient-pulse {
   0%, 100% {
     opacity: 0.4;
@@ -442,53 +436,57 @@ body::after {
   }
 }
 
-/* Smooth scrolling */
+/* Smooth scrolling + section snapping */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6rem; /* Account for fixed navigation */
-  -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
-  /* Optimize scroll performance */
-  overscroll-behavior-y: contain;
+  /* Mobile: leave room for the fixed top navigation (61px tall) */
+  scroll-padding-top: 64px;
+  /* Touch devices: snap to a section when a swipe ends near one,
+     but let long sections (e.g. the stacked project cards) scroll freely */
+  scroll-snap-type: y proximity;
 }
 
-/* Enhanced scroll snap for projects section - allow smooth scrolling through */
-/* Scroll snap disabled
-#projects {
-  scroll-snap-align: center; 
-  scroll-snap-stop: normal; 
-  scroll-margin-bottom: 0; 
-}
-*/
-
-/* Ensure education section forces a stop when scrolling up from projects */
-/* Scroll snap disabled
-#education {
-  scroll-snap-align: start !important; 
-  scroll-snap-stop: normal; 
-  scroll-margin-top: 6rem; 
-  scroll-margin-bottom: 2rem;
-}
-*/
-
-/* Ensure all other sections have proper snap alignment */
-/* Scroll snap disabled
-#about,
-#hero {
-  scroll-snap-align: center;
-  scroll-snap-stop: normal;
-}
-*/
-
-/* Make education section more prominent in snap behavior *
-
-/* Smooth scroll transitions for better UX */
-@media (prefers-reduced-motion: no-preference) {
+/* Tablet/desktop: no top bar (sidebar navigation instead) */
+@media (min-width: 768px) {
   html {
-    scroll-behavior: smooth;
+    scroll-padding-top: 0;
   }
-  
-  #projects {
-    scroll-behavior: smooth;
+}
+
+/* Desktop with a mouse/trackpad: one section per scroll gesture */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  html {
+    scroll-snap-type: y mandatory;
+  }
+}
+
+#hero,
+#about,
+#education,
+#projects,
+#testimonials,
+#contact {
+  scroll-snap-align: start;
+  /* Allow a fast flick to pass several sections */
+  scroll-snap-stop: normal;
+  /* Positioning is handled by scroll-padding on <html> */
+  scroll-margin-top: 0;
+}
+
+/* Reveal snapped sections with a fade only. A translate offset on the section box
+   would move it after the browser picked its snap position, leaving it slightly off. */
+#about,
+#education,
+#projects,
+#testimonials,
+#contact {
+  translate: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    scroll-snap-type: none;
   }
 }
 
