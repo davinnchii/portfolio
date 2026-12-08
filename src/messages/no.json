@@ -126,8 +126,8 @@
         "description": "En full-stack e-handelsapplikasjon for en nettbasert telefon og tilbehør butikk. Bygget med React og TypeScript på frontend, med et rent og intuitivt brukergrensesnitt ved bruk av MaterialUI og tilpasset Sass-styling. Backend er drevet av Node.js med Express, som håndterer produktstyring, brukerautentisering og ordrebehandling. Inkluderer funksjoner som produktfiltrering, søkefunksjonalitet, handlekurv og sikker kasseprosess. Applikasjonen gir en sømløs shoppingopplevelse med responsivt design på tvers av alle enheter.",
         "tech": ["React", "Sass", "MaterialUI", "Node.js", "TypeScript"],
         "image": "/apple-store.png",
-        "link": "#",
-        "github": "#"
+        "link": "https://davinnchii.github.io/pt_product_catalog_fe/",
+        "github": "https://github.com/davinnchii/pt_product_catalog_fe"
       },
       {
         "id": 5,
