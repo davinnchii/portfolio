@@ -2,7 +2,7 @@
   "hero": {
     "greeting": "Hei, mitt navn er",
     "name": "Ivan Zayko.",
-    "tagline": "Jeg bygger raske og brukervennlige nettsider for ekte bedrifter.",
+    "tagline": "Fra idé til ferdig prosjekt, bygget med omtanke.",
     "description": "Frontend-utvikler i Telemark som jobber med React, Next.js og TypeScript. Sist bygde jeg bookingsiden til en hundebedrift i Skien.",
     "cta": "Se prosjektene mine",
     "ctaSecondary": "Kontakt meg"
