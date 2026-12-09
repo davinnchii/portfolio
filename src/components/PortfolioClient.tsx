@@ -466,7 +466,7 @@ export default function PortfolioClient({ projects, education, testimonials }: P
         ref={(el) => {
           sectionsRef.current[hasTestimonials ? 4 : 3] = el;
         }}
-        className="min-h-screen flex flex-col justify-center md:ml-24 pt-20 pb-6 md:pt-8 snap-start opacity-0 translate-y-8 transition-all duration-700"
+        className="min-h-svh flex flex-col justify-center md:ml-24 pt-20 pb-6 md:pt-8 snap-start opacity-0 translate-y-8 transition-all duration-700"
       >
         <Container>
           <div className="max-w-2xl mx-auto mb-6 sm:mb-8 w-full">

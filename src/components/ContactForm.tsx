@@ -21,7 +21,7 @@ export default function ContactForm() {
     message?: string;
   }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [toast, setToast] = useState<{ message: string; type: ToastType } | null>(null);
+  const [toast, setToast] = useState<{ id: number; message: string; type: ToastType } | null>(null);
   const [focusedField, setFocusedField] = useState<string | null>(null);
   // Honeypot: hidden from people, bots tend to fill it in.
   const [botcheck, setBotcheck] = useState(false);
@@ -127,7 +127,7 @@ export default function ContactForm() {
         message: formData.message.trim(),
         botcheck,
       });
-      setToast({ message: t('success'), type: 'success' });
+      setToast({ id: Date.now(), message: t('success'), type: 'success' });
       setFormData({ name: '', email: '', message: '' });
       setErrors({});
     } catch (error) {
@@ -136,7 +136,7 @@ export default function ContactForm() {
         error instanceof ContactError && error.reason === 'rateLimited'
           ? 'rateLimited'
           : 'error';
-      setToast({ message: t(key), type: 'error' });
+      setToast({ id: Date.now(), message: t(key), type: 'error' });
     } finally {
       setIsSubmitting(false);
     }
@@ -226,6 +226,7 @@ export default function ContactForm() {
       {/* Toast Notification */}
       {toast && (
         <Toast
+          key={toast.id}
           message={toast.message}
           type={toast.type}
           onClose={() => setToast(null)}
