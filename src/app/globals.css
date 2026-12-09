@@ -270,6 +270,19 @@ p, .body-text {
   }
 }
 
+/* Form fields never go below 16px. iOS Safari zooms the page in when a field
+   under 16px gets focus and stays zoomed after the keyboard closes, which
+   pushed the contact form and the toast off the side of the screen. */
+:is(input, textarea, select).body-text {
+  font-size: 16px;
+}
+
+@media (min-width: 1024px) {
+  :is(input, textarea, select).body-text {
+    font-size: 1.125rem;
+  }
+}
+
 /* Large Body Text */
 .text-lg, .body-lg {
   font-size: 1.125rem; /* 15.75px mobile */
@@ -458,6 +471,12 @@ html {
   html {
     scroll-snap-type: y mandatory;
   }
+}
+
+/* While someone types in a form field, don't let snapping fight the browser
+   scrolling that field into view as the on-screen keyboard opens and closes */
+html:has(:is(input, textarea, select):focus) {
+  scroll-snap-type: none;
 }
 
 #hero,
